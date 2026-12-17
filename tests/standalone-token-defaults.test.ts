@@ -32,9 +32,13 @@ import { describe, expect, test } from "vitest";
 
 type Rule = { selector: string; media: string | null; body: string };
 
+// A `--ff-*` value that reads a kit-wide `--fancy-*` token is measured at its
+// fallback: that is the colour that renders when the host sets nothing, which is
+// the state every check here is about.
 const css = readFileSync(resolve(__dirname, "../src/styles.css"), "utf8")
   .replace(/\/\*[\s\S]*?\*\//g, "")
-  .replace(/@import[^;]*;/g, "");
+  .replace(/@import[^;]*;/g, "")
+  .replace(/var\(--fancy-[\w-]+,\s*(#[0-9a-fA-F]{3,8})\)/g, "$1");
 
 /** A brace walker, because rule bodies here never nest except inside @media. */
 function parseRules(source: string, media: string | null = null): Rule[] {

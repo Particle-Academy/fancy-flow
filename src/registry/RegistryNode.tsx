@@ -22,7 +22,7 @@ function RegistryNodeInner(props: NodeProps<FlowNode>) {
   if (!kind) {
     return (
       <div className="ff-node ff-node--unknown">
-        <div className="ff-node__header" style={{ background: "#71717a", ...labelOn("#71717a") }}>
+        <div className="ff-node__header" style={{ background: "var(--fancy-p-neutral-500,#71717a)", ...labelOn("#71717a") }}>
           <span className="ff-node__tag">UNKNOWN</span>
           <span className="ff-node__label">{kindName}</span>
         </div>

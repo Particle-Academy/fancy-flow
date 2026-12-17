@@ -8,7 +8,11 @@
    rule for the tokens they change, so scope those to the mode you are theming.
    Dark mode honors both a `.dark` / `[data-theme="dark"]` ancestor (Tailwind
    class strategy, what `colorMode` stamps) and the OS `prefers-color-scheme`,
-   with a `.ff-canvas--light` opt-out for the OS path. */
+   with a `.ff-canvas--light` opt-out for the OS path.
+   The `--ff-*` defaults read the kit-wide `--fancy-*` tokens (react-fancy's
+   THEME_TOKENS roles, or a `--fancy-p-*` primitive), with today's colour as the
+   fallback. So a host theme set on `:root` DOES reach the editor through those,
+   and setting nothing changes nothing. */
 
 /* React Flow base layout CSS — bundled in so consumers import only this one
    stylesheet. Without it `.react-flow__node` isn't absolutely positioned and the
@@ -27,35 +31,35 @@
   --ff-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --ff-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
 
-  --ff-surface:    #ffffff;   /* raised: cards, nodes, inputs */
-  --ff-surface-2:  #f4f4f5;   /* recessed: palette, panel, run feed, toolbar */
-  --ff-surface-3:  #fafafa;   /* nested: repeater rows, hover */
-  --ff-canvas-bg:  #ffffff;
+  --ff-surface:    var(--fancy-surface,#ffffff);   /* raised: cards, nodes, inputs */
+  --ff-surface-2:  var(--fancy-surface-muted,#f4f4f5);   /* recessed: palette, panel, run feed, toolbar */
+  --ff-surface-3:  var(--fancy-surface-muted,#fafafa);   /* nested: repeater rows, hover */
+  --ff-canvas-bg:  var(--fancy-surface,#ffffff);
   --ff-canvas-dot: rgba(9, 9, 11, 0.09);
-  --ff-node-bg:    #ffffff;
+  --ff-node-bg:    var(--fancy-surface,#ffffff);
 
-  --ff-fg:         #18181b;
-  --ff-fg-muted:   #52525b;
-  --ff-fg-subtle:  #52525b;
-  --ff-fg-faint:   #52525b;
+  --ff-fg:         var(--fancy-text,#18181b);
+  --ff-fg-muted:   var(--fancy-text-muted,#52525b);
+  --ff-fg-subtle:  var(--fancy-text-subtle,#52525b);
+  --ff-fg-faint:   var(--fancy-text-faint,#52525b);
 
-  --ff-border:        #e4e4e7;
-  --ff-border-strong: #d4d4d8;
-  --ff-edge:          #9ca3af;
+  --ff-border:        var(--fancy-border,#e4e4e7);
+  --ff-border-strong: var(--fancy-border-strong,#d4d4d8);
+  --ff-edge:          var(--fancy-border,#9ca3af);
 
-  --ff-accent:      #7c3aed;                   /* selection, focus, brand, and text */
+  --ff-accent:      var(--fancy-p-accent-600,#7c3aed);                   /* selection, focus, brand, and text */
   --ff-accent-soft: rgba(139, 92, 246, 0.12);
   --ff-accent-ring: rgba(139, 92, 246, 0.22);
 
-  --ff-run:       #10b981;
-  --ff-run-hover: #059669;
-  --ff-danger:    #ef4444;   /* Cancel background, danger borders */
-  --ff-danger-text: #b91c1c; /* danger text: #ef4444 is 3.42:1 on --ff-surface-2 */
-  --ff-warn:      #92400e;
+  --ff-run:       var(--fancy-p-success-500,#10b981);
+  --ff-run-hover: var(--fancy-p-success-600,#059669);
+  --ff-danger:    var(--fancy-p-danger-500,#ef4444);   /* Cancel background, danger borders */
+  --ff-danger-text: var(--fancy-error,#b91c1c); /* danger text: #ef4444 is 3.42:1 on --ff-surface-2 */
+  --ff-warn:      var(--fancy-p-warning-800,#92400e);
   --ff-warn-soft: rgba(245, 158, 11, 0.15);
 
-  --ff-feed-node:   #7c3aed;   /* node id + status lines in the run feed */
-  --ff-feed-ok:     #047857;
+  --ff-feed-node:   var(--fancy-p-accent-600,#7c3aed);   /* node id + status lines in the run feed */
+  --ff-feed-ok:     var(--fancy-p-success-700,#047857);
 
   --ff-radius:    12px;   /* shells, cards */
   --ff-radius-md: 8px;    /* buttons, nodes */
@@ -76,58 +80,58 @@
 [data-theme="dark"] :is(.ff-editor, .ff-canvas, .ff-palette, .ff-panel, .ff-run-feed, .ff-prompt),
 .dark:is(.ff-editor, .ff-canvas, .ff-palette, .ff-panel, .ff-run-feed, .ff-prompt),
 [data-theme="dark"]:is(.ff-editor, .ff-canvas, .ff-palette, .ff-panel, .ff-run-feed, .ff-prompt) {
-  --ff-surface:    #1c1c22;
-  --ff-surface-2:  #141419;
-  --ff-surface-3:  #27272a;
-  --ff-canvas-bg:  #0a0a0c;
+  --ff-surface:    var(--fancy-surface-dark,#1c1c22);
+  --ff-surface-2:  var(--fancy-surface-muted-dark,#141419);
+  --ff-surface-3:  var(--fancy-surface-muted-dark,#27272a);
+  --ff-canvas-bg:  var(--fancy-surface-dark,#0a0a0c);
   --ff-canvas-dot: rgba(255, 255, 255, 0.10);
-  --ff-node-bg:    #1c1c22;
+  --ff-node-bg:    var(--fancy-surface-dark,#1c1c22);
 
-  --ff-fg:         #fafafa;
-  --ff-fg-muted:   #d4d4d8;
-  --ff-fg-subtle:  #a1a1aa;
-  --ff-fg-faint:   #71717a;
+  --ff-fg:         var(--fancy-text-dark,#fafafa);
+  --ff-fg-muted:   var(--fancy-text-muted-dark,#d4d4d8);
+  --ff-fg-subtle:  var(--fancy-text-subtle-dark,#a1a1aa);
+  --ff-fg-faint:   var(--fancy-text-faint-dark,#71717a);
 
-  --ff-border:        #3f3f46;
-  --ff-border-strong: #52525b;
-  --ff-edge:          #71717a;
+  --ff-border:        var(--fancy-border-dark,#3f3f46);
+  --ff-border-strong: var(--fancy-border-strong-dark,#52525b);
+  --ff-edge:          var(--fancy-border-dark,#71717a);
 
-  --ff-accent:      #a78bfa;
+  --ff-accent:      var(--fancy-p-accent-400,#a78bfa);
   --ff-accent-soft: rgba(167, 139, 250, 0.16);
   --ff-accent-ring: rgba(167, 139, 250, 0.30);
 
-  --ff-danger-text: #ef4444;
+  --ff-danger-text: var(--fancy-error-dark,#ef4444);
   --ff-warn:      #fb923c;
   --ff-warn-soft: rgba(251, 146, 60, 0.16);
-  --ff-feed-node: #c4b5fd;
-  --ff-feed-ok:   #34d399;
+  --ff-feed-node: var(--fancy-p-accent-300,#c4b5fd);
+  --ff-feed-ok:   var(--fancy-p-success-400,#34d399);
 
   --ff-shadow-md: 0 1px 2px rgba(0,0,0,.4), 0 6px 16px rgba(0,0,0,.5);
   --ff-shadow-lg: 0 12px 28px -8px rgba(0,0,0,.6), 0 4px 10px -6px rgba(0,0,0,.5);
 }
 @media (prefers-color-scheme: dark) {
   :is(.ff-editor, .ff-canvas, .ff-palette, .ff-panel, .ff-run-feed, .ff-prompt):not(.ff-canvas--light):not(.ff-canvas--light *) {
-    --ff-surface:    #1c1c22;
-    --ff-surface-2:  #141419;
-    --ff-surface-3:  #27272a;
-    --ff-canvas-bg:  #0a0a0c;
+    --ff-surface:    var(--fancy-surface-dark,#1c1c22);
+    --ff-surface-2:  var(--fancy-surface-muted-dark,#141419);
+    --ff-surface-3:  var(--fancy-surface-muted-dark,#27272a);
+    --ff-canvas-bg:  var(--fancy-surface-dark,#0a0a0c);
     --ff-canvas-dot: rgba(255, 255, 255, 0.10);
-    --ff-node-bg:    #1c1c22;
-    --ff-fg:         #fafafa;
-    --ff-fg-muted:   #d4d4d8;
-    --ff-fg-subtle:  #a1a1aa;
-    --ff-fg-faint:   #71717a;
-    --ff-border:        #3f3f46;
-    --ff-border-strong: #52525b;
-    --ff-edge:          #71717a;
-    --ff-accent:      #a78bfa;
+    --ff-node-bg:    var(--fancy-surface-dark,#1c1c22);
+    --ff-fg:         var(--fancy-text-dark,#fafafa);
+    --ff-fg-muted:   var(--fancy-text-muted-dark,#d4d4d8);
+    --ff-fg-subtle:  var(--fancy-text-subtle-dark,#a1a1aa);
+    --ff-fg-faint:   var(--fancy-text-faint-dark,#71717a);
+    --ff-border:        var(--fancy-border-dark,#3f3f46);
+    --ff-border-strong: var(--fancy-border-strong-dark,#52525b);
+    --ff-edge:          var(--fancy-border-dark,#71717a);
+    --ff-accent:      var(--fancy-p-accent-400,#a78bfa);
     --ff-accent-soft: rgba(167, 139, 250, 0.16);
     --ff-accent-ring: rgba(167, 139, 250, 0.30);
-    --ff-danger-text: #ef4444;
+    --ff-danger-text: var(--fancy-error-dark,#ef4444);
     --ff-warn:      #fb923c;
     --ff-warn-soft: rgba(251, 146, 60, 0.16);
-    --ff-feed-node: #c4b5fd;
-    --ff-feed-ok:   #34d399;
+    --ff-feed-node: var(--fancy-p-accent-300,#c4b5fd);
+    --ff-feed-ok:   var(--fancy-p-success-400,#34d399);
     --ff-shadow-md: 0 1px 2px rgba(0,0,0,.4), 0 6px 16px rgba(0,0,0,.5);
     --ff-shadow-lg: 0 12px 28px -8px rgba(0,0,0,.6), 0 4px 10px -6px rgba(0,0,0,.5);
   }
@@ -147,86 +151,86 @@
    class it can emit is listed. Inside `.ff-panel` these names are declared and never
    read, because the panel's own tokens answer first. */
 :is(.ff-run-controls, .ff-rich-preview, .ff-expression, .ff-panel__input, .ff-panel__switch, .ff-panel__label, .ff-panel__hint, .ff-panel__issue, .ff-repeater, .ff-keyvalue, .ff-viewer, .ff-mermaid) {
-  --ff-default-surface:   #ffffff;
-  --ff-default-surface-3: #fafafa;
-  --ff-default-fg:        #18181b;
-  --ff-default-fg-muted:  #52525b;
-  --ff-default-fg-subtle: #52525b;
-  --ff-default-border:    #e4e4e7;
-  --ff-default-border-strong: #d4d4d8;
-  --ff-default-run:       #10b981;
-  --ff-default-run-hover: #059669;
-  --ff-default-danger:    #ef4444;
-  --ff-default-danger-text: #b91c1c;
+  --ff-default-surface:   var(--fancy-surface,#ffffff);
+  --ff-default-surface-3: var(--fancy-surface-muted,#fafafa);
+  --ff-default-fg:        var(--fancy-text,#18181b);
+  --ff-default-fg-muted:  var(--fancy-text-muted,#52525b);
+  --ff-default-fg-subtle: var(--fancy-text-subtle,#52525b);
+  --ff-default-border:    var(--fancy-border,#e4e4e7);
+  --ff-default-border-strong: var(--fancy-border-strong,#d4d4d8);
+  --ff-default-run:       var(--fancy-p-success-500,#10b981);
+  --ff-default-run-hover: var(--fancy-p-success-600,#059669);
+  --ff-default-danger:    var(--fancy-p-danger-500,#ef4444);
+  --ff-default-danger-text: var(--fancy-error,#b91c1c);
   --ff-default-radius-sm: 6px;
-  --ff-default-surface-2: #f4f4f5;
-  --ff-default-fg-faint:  #52525b;
-  --ff-default-accent:      #7c3aed;
+  --ff-default-surface-2: var(--fancy-surface-muted,#f4f4f5);
+  --ff-default-fg-faint:  var(--fancy-text-faint,#52525b);
+  --ff-default-accent:      var(--fancy-p-accent-600,#7c3aed);
   --ff-default-accent-soft: rgba(139, 92, 246, 0.12);
-  --ff-default-warn:      #92400e;
+  --ff-default-warn:      var(--fancy-p-warning-800,#92400e);
   --ff-default-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
 }
 .dark      :is(.ff-run-controls, .ff-rich-preview, .ff-expression, .ff-panel__input, .ff-panel__switch, .ff-panel__label, .ff-panel__hint, .ff-panel__issue, .ff-repeater, .ff-keyvalue, .ff-viewer, .ff-mermaid),
 [data-theme="dark"] :is(.ff-run-controls, .ff-rich-preview, .ff-expression, .ff-panel__input, .ff-panel__switch, .ff-panel__label, .ff-panel__hint, .ff-panel__issue, .ff-repeater, .ff-keyvalue, .ff-viewer, .ff-mermaid),
 .dark:is(.ff-run-controls, .ff-rich-preview, .ff-expression, .ff-panel__input, .ff-panel__switch, .ff-panel__label, .ff-panel__hint, .ff-panel__issue, .ff-repeater, .ff-keyvalue, .ff-viewer, .ff-mermaid),
 [data-theme="dark"]:is(.ff-run-controls, .ff-rich-preview, .ff-expression, .ff-panel__input, .ff-panel__switch, .ff-panel__label, .ff-panel__hint, .ff-panel__issue, .ff-repeater, .ff-keyvalue, .ff-viewer, .ff-mermaid) {
-  --ff-default-surface:   #1c1c22;
-  --ff-default-surface-3: #27272a;
-  --ff-default-fg:        #fafafa;
-  --ff-default-fg-muted:  #d4d4d8;
-  --ff-default-fg-subtle: #a1a1aa;
-  --ff-default-border:    #3f3f46;
-  --ff-default-border-strong: #52525b;
-  --ff-default-surface-2: #141419;
-  --ff-default-fg-faint:  #71717a;
-  --ff-default-accent:      #a78bfa;
+  --ff-default-surface:   var(--fancy-surface-dark,#1c1c22);
+  --ff-default-surface-3: var(--fancy-surface-muted-dark,#27272a);
+  --ff-default-fg:        var(--fancy-text-dark,#fafafa);
+  --ff-default-fg-muted:  var(--fancy-text-muted-dark,#d4d4d8);
+  --ff-default-fg-subtle: var(--fancy-text-subtle-dark,#a1a1aa);
+  --ff-default-border:    var(--fancy-border-dark,#3f3f46);
+  --ff-default-border-strong: var(--fancy-border-strong-dark,#52525b);
+  --ff-default-surface-2: var(--fancy-surface-muted-dark,#141419);
+  --ff-default-fg-faint:  var(--fancy-text-faint-dark,#71717a);
+  --ff-default-accent:      var(--fancy-p-accent-400,#a78bfa);
   --ff-default-accent-soft: rgba(167, 139, 250, 0.16);
   --ff-default-warn:      #fb923c;
-  --ff-default-danger-text: #ef4444;
+  --ff-default-danger-text: var(--fancy-error-dark,#ef4444);
 }
 @media (prefers-color-scheme: dark) {
   :is(.ff-run-controls, .ff-rich-preview, .ff-expression, .ff-panel__input, .ff-panel__switch, .ff-panel__label, .ff-panel__hint, .ff-panel__issue, .ff-repeater, .ff-keyvalue, .ff-viewer, .ff-mermaid):not(.ff-canvas--light):not(.ff-canvas--light *) {
-    --ff-default-surface:   #1c1c22;
-    --ff-default-surface-3: #27272a;
-    --ff-default-fg:        #fafafa;
-    --ff-default-fg-muted:  #d4d4d8;
-    --ff-default-fg-subtle: #a1a1aa;
-    --ff-default-border:    #3f3f46;
-    --ff-default-border-strong: #52525b;
-    --ff-default-surface-2: #141419;
-    --ff-default-fg-faint:  #71717a;
-    --ff-default-accent:      #a78bfa;
+    --ff-default-surface:   var(--fancy-surface-dark,#1c1c22);
+    --ff-default-surface-3: var(--fancy-surface-muted-dark,#27272a);
+    --ff-default-fg:        var(--fancy-text-dark,#fafafa);
+    --ff-default-fg-muted:  var(--fancy-text-muted-dark,#d4d4d8);
+    --ff-default-fg-subtle: var(--fancy-text-subtle-dark,#a1a1aa);
+    --ff-default-border:    var(--fancy-border-dark,#3f3f46);
+    --ff-default-border-strong: var(--fancy-border-strong-dark,#52525b);
+    --ff-default-surface-2: var(--fancy-surface-muted-dark,#141419);
+    --ff-default-fg-faint:  var(--fancy-text-faint-dark,#71717a);
+    --ff-default-accent:      var(--fancy-p-accent-400,#a78bfa);
     --ff-default-accent-soft: rgba(167, 139, 250, 0.16);
     --ff-default-warn:      #fb923c;
-    --ff-default-danger-text: #ef4444;
+    --ff-default-danger-text: var(--fancy-error-dark,#ef4444);
   }
 }
 
 /* The viewer's status pills. These have no public token: they were dark-only
    literals, so a pill on a light page read 1.7:1. Dark keeps those colours. */
 .ff-viewer {
-  --ff-private-viewer-status-ok:      #047857;
-  --ff-private-viewer-status-running: #1d4ed8;
-  --ff-private-viewer-status-failed:  #b91c1c;
-  --ff-private-viewer-status-skipped: #52525b;
+  --ff-private-viewer-status-ok:      var(--fancy-p-success-700,#047857);
+  --ff-private-viewer-status-running: var(--fancy-p-info-700,#1d4ed8);
+  --ff-private-viewer-status-failed:  var(--fancy-p-danger-700,#b91c1c);
+  --ff-private-viewer-status-skipped: var(--fancy-p-neutral-600,#52525b);
   --ff-private-viewer-status-pending: #7e22ce;
 }
 .dark      .ff-viewer,
 [data-theme="dark"] .ff-viewer,
 .dark.ff-viewer,
 [data-theme="dark"].ff-viewer {
-  --ff-private-viewer-status-ok:      #34d399;
-  --ff-private-viewer-status-running: #60a5fa;
-  --ff-private-viewer-status-failed:  #f87171;
-  --ff-private-viewer-status-skipped: #a1a1aa;
+  --ff-private-viewer-status-ok:      var(--fancy-p-success-400,#34d399);
+  --ff-private-viewer-status-running: var(--fancy-p-info-400,#60a5fa);
+  --ff-private-viewer-status-failed:  var(--fancy-p-danger-400,#f87171);
+  --ff-private-viewer-status-skipped: var(--fancy-p-neutral-400,#a1a1aa);
   --ff-private-viewer-status-pending: #c084fc;
 }
 @media (prefers-color-scheme: dark) {
   .ff-viewer:not(.ff-canvas--light):not(.ff-canvas--light *) {
-    --ff-private-viewer-status-ok:      #34d399;
-    --ff-private-viewer-status-running: #60a5fa;
-    --ff-private-viewer-status-failed:  #f87171;
-    --ff-private-viewer-status-skipped: #a1a1aa;
+    --ff-private-viewer-status-ok:      var(--fancy-p-success-400,#34d399);
+    --ff-private-viewer-status-running: var(--fancy-p-info-400,#60a5fa);
+    --ff-private-viewer-status-failed:  var(--fancy-p-danger-400,#f87171);
+    --ff-private-viewer-status-skipped: var(--fancy-p-neutral-400,#a1a1aa);
     --ff-private-viewer-status-pending: #c084fc;
   }
 }
@@ -359,10 +363,10 @@
 
 /* Status dot in the header */
 .ff-node__dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.5); }
-.ff-node__dot--queued  { background: #fbbf24; }
-.ff-node__dot--running { background: #fde68a; box-shadow: 0 0 6px #fde68a; }
-.ff-node__dot--done    { background: #34d399; }
-.ff-node__dot--error   { background: #f87171; }
+.ff-node__dot--queued  { background: var(--fancy-p-warning-400,#fbbf24); }
+.ff-node__dot--running { background: var(--fancy-p-warning-200,#fde68a); box-shadow: 0 0 6px var(--fancy-p-warning-200,#fde68a); }
+.ff-node__dot--done    { background: var(--fancy-p-success-400,#34d399); }
+.ff-node__dot--error   { background: var(--fancy-p-danger-400,#f87171); }
 
 /* Subgraph metadata row */
 .ff-subgraph__meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--ff-fg-subtle); }
@@ -725,7 +729,7 @@
 .ff-panel__switch { display: inline-flex; align-items: center; cursor: pointer; }
 .ff-panel__switch input { display: none; }
 .ff-panel__switch-slider { width: 32px; height: 18px; background: var(--ff-border-strong, var(--ff-default-border-strong)); border-radius: 999px; position: relative; transition: background 200ms; }
-.ff-panel__switch-slider::before { content: ""; position: absolute; left: 2px; top: 2px; width: 14px; height: 14px; background: #fff; border-radius: 50%; transition: left 200ms; }
+.ff-panel__switch-slider::before { content: ""; position: absolute; left: 2px; top: 2px; width: 14px; height: 14px; background: var(--fancy-surface,#fff); border-radius: 50%; transition: left 200ms; }
 .ff-panel__switch input:checked + .ff-panel__switch-slider { background: var(--ff-accent, var(--ff-default-accent)); }
 .ff-panel__switch input:checked + .ff-panel__switch-slider::before { left: 16px; }
 .ff-panel__issues { margin-top: 4px; }
@@ -884,8 +888,8 @@
   border-radius: var(--ff-radius, 10px);
 }
 .ff-viewer__row--interactive { cursor: pointer; transition: border-color .15s ease, background-color .15s ease; }
-.ff-viewer__row--interactive:hover { border-color: var(--ff-accent, #8b5cf6); }
-.ff-viewer__row--selected { border-color: var(--ff-accent, #8b5cf6); }
+.ff-viewer__row--interactive:hover { border-color: var(--ff-accent, var(--fancy-p-accent-500,#8b5cf6)); }
+.ff-viewer__row--selected { border-color: var(--ff-accent, var(--fancy-p-accent-500,#8b5cf6)); }
 
 .ff-viewer__index {
   flex: none;

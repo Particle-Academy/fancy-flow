@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **The `--ff-*` theme defaults read the kit-wide `--fancy-*` tokens.** 110 colour defaults in `styles.css` now resolve through react-fancy's semantic roles (`--ff-surface` reads `--fancy-surface` / `--fancy-surface-dark`, `--ff-fg-muted` reads `--fancy-text-muted`, `--ff-border` reads `--fancy-border`, ...) or a `--fancy-p-*` primitive (`--ff-accent` reads `--fancy-p-accent-600`), with today's hex as the fallback. A host theme on `:root` now reaches the editor, which it could not before, because each root declares its own `--ff-*`. **Nothing to do:** with no `--fancy-*` token set, every colour is unchanged, and overriding `--ff-*` on a root still wins.
 - The fancy-conformance pin moved from 0.62.0 to 0.64.0 (dev-only, no runtime change).
 - Use Vitest, jsdom and a local React createRoot/act test harness; remove testing-library development dependencies without changing assertions or test counts.
 
