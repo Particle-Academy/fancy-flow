@@ -6,7 +6,7 @@
  * test does, because React Flow's fit lives behind a real layout.
  */
 import React from "react";
-import { act, cleanup, render } from "@testing-library/react";
+import { act, cleanup, render } from "./react-dom";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 const seen: Array<Record<string, any>> = [];

@@ -38,7 +38,7 @@
  */
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { cleanup, render } from "@testing-library/react";
+import { cleanup, render } from "./react-dom";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 import { FlowEditor } from "../src/components/FlowEditor/FlowEditor";
 import { registerBuiltinKinds } from "../src/registry/builtin";

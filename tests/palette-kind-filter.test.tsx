@@ -17,7 +17,7 @@
  * presentation-only contract, one level up, forwarded through `FlowEditor` the
  * same way.
  */
-import { act, cleanup, render } from "@testing-library/react";
+import { act, cleanup, render } from "./react-dom";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 import { NodePalette } from "../src/components/NodePalette/NodePalette";
 import { registerBuiltinKinds } from "../src/registry/builtin";

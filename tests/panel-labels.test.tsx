@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, render, screen } from "./react-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { NodeConfigPanel } from "../src/components/NodeConfigPanel/NodeConfigPanel";
 import { registerNodeKind } from "../src/registry";

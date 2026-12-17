@@ -12,7 +12,7 @@
 import React from "react";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { act, cleanup, fireEvent, render } from "@testing-library/react";
+import { act, cleanup, fireEvent, render } from "./react-dom";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import {
   MermaidDiagram,

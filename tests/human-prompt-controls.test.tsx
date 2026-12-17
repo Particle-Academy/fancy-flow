@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "./react-dom";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { HumanPrompt, humanInputFields, type HumanPromptRequest } from "../src/components/FlowEditor/HumanPrompt";
 import { registerBuiltinKinds } from "../src/registry/builtin";

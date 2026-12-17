@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, it, expect } from "vitest";
-import { act, renderHook } from "@testing-library/react";
+import { act, renderHook } from "./react-dom";
 import type { FlowGraph } from "../src/types";
 import type { UseFlowStateReturn } from "../src/runtime/use-flow-state";
 import { useFlowHistory } from "../src/runtime/use-flow-history";

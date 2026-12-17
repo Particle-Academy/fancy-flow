@@ -24,7 +24,7 @@
  * reached, `null` falls back rather than rendering nothing, unclaimed types keep
  * their real control, and the whole thing is optional.
  */
-import { cleanup, render } from "@testing-library/react";
+import { cleanup, render } from "./react-dom";
 import { afterEach, describe, expect, it } from "vitest";
 
 import {
