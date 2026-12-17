@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The fancy-conformance pin moved from 0.62.0 to 0.64.0 (dev-only, no runtime change).
 - Use Vitest, jsdom and a local React createRoot/act test harness; remove testing-library development dependencies without changing assertions or test counts.
 
 ### Security
