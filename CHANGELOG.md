@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.86.0] - 2026-12-25
+
 ### Changed
 
 - **The `--ff-*` theme defaults read the kit-wide `--fancy-*` tokens.** 110 colour defaults in `styles.css` now resolve through react-fancy's semantic roles (`--ff-surface` reads `--fancy-surface` / `--fancy-surface-dark`, `--ff-fg-muted` reads `--fancy-text-muted`, `--ff-border` reads `--fancy-border`, ...) or a `--fancy-p-*` primitive (`--ff-accent` reads `--fancy-p-accent-600`), with today's hex as the fallback. A host theme on `:root` now reaches the editor, which it could not before, because each root declares its own `--ff-*`. **Nothing to do:** with no `--fancy-*` token set, every colour is unchanged, and overriding `--ff-*` on a root still wins.
