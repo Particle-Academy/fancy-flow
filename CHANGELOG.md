@@ -12,6 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Test-only routing and subflow coverage from the pinned upcoming conformance fixtures: host-supplied workflow definitions and route choices, with controls that detect ignored inputs. Runtime code and the released fixture pin are unchanged.
+
 ### Changed
 
 - Tests: the fancy-conformance pin moved from 0.70.0 to 0.71.0 (dev-only). No runtime change; nothing to do.
