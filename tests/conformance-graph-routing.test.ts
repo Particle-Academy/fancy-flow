@@ -1,4 +1,4 @@
-import { loadSuite, loadSuiteFrom } from "@particle-academy/fancy-conformance";
+import { loadSuite } from "@particle-academy/fancy-conformance";
 import { describe, expect, it } from "vitest";
 import { graphCase, type GraphCaseInput } from "./support/graph-case";
 
@@ -6,8 +6,7 @@ const IDS = [
   "0043-router-object-routes", "0044-router-host-decision",
   "0045-subflow-unmapped-output", "0046-subflow-unmapped-stream", "0047-subflow-unmapped-both",
 ];
-const root = process.env.FANCY_FLOW_ROUTING_CONFORMANCE_ROOT;
-const suite = root ? loadSuiteFrom(root, "flow/graph-runs") : loadSuite("flow/graph-runs");
+const suite = loadSuite("flow/graph-runs");
 const rows = suite.cases.filter((row) => IDS.includes(row.id));
 
 describe("shared routing host inputs", () => {
