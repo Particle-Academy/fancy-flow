@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Tests: the fancy-conformance pin moved from 0.69.0 to 0.70.0 (dev-only). No runtime change; nothing to do.
 - **The last fixed colours in the editor's chrome read the kit's `--fancy-*` tokens.** `FlowViewer`'s status pills (the tint reads `--fancy-p-success-500`, `-info-500`, `-danger-500`, `-neutral-500` and `-accent-500`; the pending text reads `--fancy-p-accent-700` / `-400`) and the dark `--ff-warn` (`--fancy-p-warning-400`), each with today's colour as the fallback. The label on an unregistered node's header is now worked out from the header's themed colour, not from the default grey, so it stays readable when a theme changes `--fancy-p-neutral-500`. Node kind, category and connector accents and note colours stay fixed: they say what a node is. **What to do:** normally nothing. With no token set every colour is the same, and an `--ff-*` you set still wins. If your app already sets these tokens, look at `FlowViewer` and dark warnings once after upgrading. The pill tints use CSS `color-mix()` (Chrome 111, Safari 16.2, Firefox 113), as the minimap already does; an older browser shows a pill's text without its tint.
 
 ## [0.86.0] - 2026-12-26
