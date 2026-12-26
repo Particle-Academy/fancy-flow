@@ -101,7 +101,7 @@
   --ff-accent-ring: rgba(167, 139, 250, 0.30);
 
   --ff-danger-text: var(--fancy-error-dark,#ef4444);
-  --ff-warn:      #fb923c;
+  --ff-warn:      var(--fancy-p-warning-400,#fb923c);
   --ff-warn-soft: rgba(251, 146, 60, 0.16);
   --ff-feed-node: var(--fancy-p-accent-300,#c4b5fd);
   --ff-feed-ok:   var(--fancy-p-success-400,#34d399);
@@ -128,7 +128,7 @@
     --ff-accent-soft: rgba(167, 139, 250, 0.16);
     --ff-accent-ring: rgba(167, 139, 250, 0.30);
     --ff-danger-text: var(--fancy-error-dark,#ef4444);
-    --ff-warn:      #fb923c;
+    --ff-warn:      var(--fancy-p-warning-400,#fb923c);
     --ff-warn-soft: rgba(251, 146, 60, 0.16);
     --ff-feed-node: var(--fancy-p-accent-300,#c4b5fd);
     --ff-feed-ok:   var(--fancy-p-success-400,#34d399);
@@ -185,7 +185,7 @@
   --ff-default-fg-faint:  var(--fancy-text-faint-dark,#71717a);
   --ff-default-accent:      var(--fancy-p-accent-400,#a78bfa);
   --ff-default-accent-soft: rgba(167, 139, 250, 0.16);
-  --ff-default-warn:      #fb923c;
+  --ff-default-warn:      var(--fancy-p-warning-400,#fb923c);
   --ff-default-danger-text: var(--fancy-error-dark,#ef4444);
 }
 @media (prefers-color-scheme: dark) {
@@ -201,7 +201,7 @@
     --ff-default-fg-faint:  var(--fancy-text-faint-dark,#71717a);
     --ff-default-accent:      var(--fancy-p-accent-400,#a78bfa);
     --ff-default-accent-soft: rgba(167, 139, 250, 0.16);
-    --ff-default-warn:      #fb923c;
+    --ff-default-warn:      var(--fancy-p-warning-400,#fb923c);
     --ff-default-danger-text: var(--fancy-error-dark,#ef4444);
   }
 }
@@ -213,7 +213,7 @@
   --ff-private-viewer-status-running: var(--fancy-p-info-700,#1d4ed8);
   --ff-private-viewer-status-failed:  var(--fancy-p-danger-700,#b91c1c);
   --ff-private-viewer-status-skipped: var(--fancy-p-neutral-600,#52525b);
-  --ff-private-viewer-status-pending: #7e22ce;
+  --ff-private-viewer-status-pending: var(--fancy-p-accent-700,#7e22ce);
 }
 .dark      .ff-viewer,
 [data-theme="dark"] .ff-viewer,
@@ -223,7 +223,7 @@
   --ff-private-viewer-status-running: var(--fancy-p-info-400,#60a5fa);
   --ff-private-viewer-status-failed:  var(--fancy-p-danger-400,#f87171);
   --ff-private-viewer-status-skipped: var(--fancy-p-neutral-400,#a1a1aa);
-  --ff-private-viewer-status-pending: #c084fc;
+  --ff-private-viewer-status-pending: var(--fancy-p-accent-400,#c084fc);
 }
 @media (prefers-color-scheme: dark) {
   .ff-viewer:not(.ff-canvas--light):not(.ff-canvas--light *) {
@@ -231,7 +231,7 @@
     --ff-private-viewer-status-running: var(--fancy-p-info-400,#60a5fa);
     --ff-private-viewer-status-failed:  var(--fancy-p-danger-400,#f87171);
     --ff-private-viewer-status-skipped: var(--fancy-p-neutral-400,#a1a1aa);
-    --ff-private-viewer-status-pending: #c084fc;
+    --ff-private-viewer-status-pending: var(--fancy-p-accent-400,#c084fc);
   }
 }
 
@@ -917,11 +917,12 @@
   border-radius: 999px;
   font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em;
 }
-.ff-viewer__status--ok      { background: #10b98122; color: var(--ff-private-viewer-status-ok); }
-.ff-viewer__status--running { background: #3b82f622; color: var(--ff-private-viewer-status-running); }
-.ff-viewer__status--failed  { background: #ef444422; color: var(--ff-private-viewer-status-failed); }
-.ff-viewer__status--skipped { background: #71717a22; color: var(--ff-private-viewer-status-skipped); }
-.ff-viewer__status--pending { background: #a855f722; color: var(--ff-private-viewer-status-pending); }
+/* The tint under each pill: its colour at 34/255, the alpha the old #rrggbb22 had. */
+.ff-viewer__status--ok      { background: color-mix(in srgb, var(--fancy-p-success-500,#10b981) 13.3333%, transparent); color: var(--ff-private-viewer-status-ok); }
+.ff-viewer__status--running { background: color-mix(in srgb, var(--fancy-p-info-500,#3b82f6) 13.3333%, transparent); color: var(--ff-private-viewer-status-running); }
+.ff-viewer__status--failed  { background: color-mix(in srgb, var(--fancy-p-danger-500,#ef4444) 13.3333%, transparent); color: var(--ff-private-viewer-status-failed); }
+.ff-viewer__status--skipped { background: color-mix(in srgb, var(--fancy-p-neutral-500,#71717a) 13.3333%, transparent); color: var(--ff-private-viewer-status-skipped); }
+.ff-viewer__status--pending { background: color-mix(in srgb, var(--fancy-p-accent-500,#a855f7) 13.3333%, transparent); color: var(--ff-private-viewer-status-pending); }
 
 /* ── Expression field: {{ }} autocomplete + reference help (issue #5) ─────── */
 .ff-expression { position: relative; }

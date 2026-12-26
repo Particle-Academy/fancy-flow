@@ -6,6 +6,9 @@ import { nodeConfig, resolveNodePorts } from "./ports";
 import { useUndeclaredInboundHandles } from "../components/nodes/inbound-handles";
 import { labelOn } from "../components/label-on";
 
+/** The header of a node whose kind is not registered. Its label is worked out from the same value. */
+const UNKNOWN_ACCENT = "var(--fancy-p-neutral-500,#71717a)";
+
 /**
  * RegistryNode — generic node renderer that looks up the node's kind in
  * the registry and applies its `accent`/`label`/`icon`/`renderBody`. Used
@@ -22,7 +25,7 @@ function RegistryNodeInner(props: NodeProps<FlowNode>) {
   if (!kind) {
     return (
       <div className="ff-node ff-node--unknown">
-        <div className="ff-node__header" style={{ background: "var(--fancy-p-neutral-500,#71717a)", ...labelOn("#71717a") }}>
+        <div className="ff-node__header" style={{ background: UNKNOWN_ACCENT, ...labelOn(UNKNOWN_ACCENT) }}>
           <span className="ff-node__tag">UNKNOWN</span>
           <span className="ff-node__label">{kindName}</span>
         </div>

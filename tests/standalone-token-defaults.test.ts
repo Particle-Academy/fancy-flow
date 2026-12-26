@@ -509,8 +509,9 @@ describe("FlowViewer", () => {
     const light = statusRules.find((rule) => !rule.media && !rule.selector.includes(".dark"))!;
     const value = declarations(light.body).get(`--ff-private-viewer-status-${name}`)!;
     const tint = onlyRule((rule) => rule.selector === `.ff-viewer__status--${name}`, name).get("background")!;
-    const channels = [1, 3, 5].map((at) => parseInt(tint.slice(at, at + 2), 16));
-    const alpha = parseInt(tint.slice(7, 9), 16) / 255;
+    const [, hex, percent] = /^color-mix\(in srgb, (#[0-9a-f]{6}) ([\d.]+)%, transparent\)$/.exec(tint)!;
+    const channels = [1, 3, 5].map((at) => parseInt(hex!.slice(at, at + 2), 16));
+    const alpha = Number(percent) / 100;
     const over = `#${channels.map((c) => Math.round(c * alpha + 255 * (1 - alpha)).toString(16).padStart(2, "0")).join("")}`;
     expect(ratioOf(luminance(value), luminance(over))).toBeGreaterThanOrEqual(4.5);
   });
