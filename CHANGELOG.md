@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.87.0] - 2027-01-01
+
 ### Fixed
 
 - **A light app on a computer set to dark gets a light editor, in all three columns.** With `data-theme="light"` on
