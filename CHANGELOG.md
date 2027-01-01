@@ -12,6 +12,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **A light app on a computer set to dark gets a light editor, in all three columns.** With `data-theme="light"` on
+  the page the canvas was light, but the palette, the panel and the run feed followed the computer and were dark.
+  The same goes for these parts used on their own, and for the viewer and the run controls. A `colorMode` in
+  `canvasProps` now also holds for the whole editor, not only for the canvas.
+  **What to do:** normally nothing. If you put `ff-canvas--light` around the editor to get this, you can take it out.
+
 ### Added
 
 - Test-only routing and subflow coverage from the released fancy-conformance 0.72.0 fixtures: host-supplied workflow definitions and route choices, with controls that detect ignored inputs. Runtime code is unchanged.

@@ -152,6 +152,9 @@ export type FlowEditorProps = {
  * chrome around the primitives.
  */
 export const FlowEditor = forwardRef<FlowEditorApi, FlowEditorProps>(function FlowEditor(props, ref) {
+  // A mode set on the canvas is the editor's: without this the side columns
+  // would keep following the page. Unset, the stylesheet reads the page itself.
+  const colorMode = props.canvasProps?.colorMode;
   return (
     <ReactFlowProvider>
       <div
@@ -164,6 +167,7 @@ export const FlowEditor = forwardRef<FlowEditorApi, FlowEditorProps>(function Fl
           "ff-editor",
           props.showPalette === false ? "ff-editor--no-palette" : "",
           props.showPanel === false ? "ff-editor--no-panel" : "",
+          colorMode === "dark" ? "dark" : colorMode === "light" ? "ff-canvas--light" : "",
           props.className ?? "",
         ]
           .filter(Boolean)

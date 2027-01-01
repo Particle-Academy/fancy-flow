@@ -352,8 +352,8 @@ Everything reads `--ff-*` custom properties from `@particle-academy/fancy-flow/s
 
 `<FlowRunControls>` needs no provider and no token to render correctly: outside
 `FlowEditor`, with nothing set, it uses the defaults below and follows a `.dark` /
-`[data-theme="dark"]` ancestor or the OS `prefers-color-scheme` (a `.ff-canvas--light`
-ancestor opts out of the OS path).
+`[data-theme="dark"]` ancestor or the OS `prefers-color-scheme` (a `[data-theme="light"]`
+or `.ff-canvas--light` ancestor opts out of the OS path).
 
 | Token | Used for | Default (light) | Default (dark) |
 |---|---|---|---|
@@ -507,7 +507,7 @@ Its border and secondary text follow the colour mode. It reads `--ff-fg`, `--ff-
 
 The defaults follow `.dark`, `[data-theme="dark"]` or the OS. A page that ignores all
 three on a dark OS is a light page with dark-mode defaults, so its description text reads
-`#a1a1aa`. Mark such a page with `.ff-canvas--light`, or set `--ff-fg-muted`.
+`#a1a1aa`. Mark such a page with `data-theme="light"`, or set `--ff-fg-muted`.
 
 ## Node kinds
 

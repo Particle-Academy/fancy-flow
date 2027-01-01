@@ -8,7 +8,8 @@
    rule for the tokens they change, so scope those to the mode you are theming.
    Dark mode honors both a `.dark` / `[data-theme="dark"]` ancestor (Tailwind
    class strategy, what `colorMode` stamps) and the OS `prefers-color-scheme`,
-   with a `.ff-canvas--light` opt-out for the OS path.
+   which gives way to a `[data-theme="light"]` ancestor or the element itself, and
+   to `.ff-canvas--light`. `:where()` keeps that exception out of the specificity.
    The `--ff-*` defaults read the kit-wide `--fancy-*` tokens (react-fancy's
    THEME_TOKENS roles, or a `--fancy-p-*` primitive), with today's colour as the
    fallback. So a host theme set on `:root` DOES reach the editor through those,
@@ -110,7 +111,7 @@
   --ff-shadow-lg: 0 12px 28px -8px rgba(0,0,0,.6), 0 4px 10px -6px rgba(0,0,0,.5);
 }
 @media (prefers-color-scheme: dark) {
-  :is(.ff-editor, .ff-canvas, .ff-palette, .ff-panel, .ff-run-feed, .ff-prompt):not(.ff-canvas--light):not(.ff-canvas--light *) {
+  :is(.ff-editor, .ff-canvas, .ff-palette, .ff-panel, .ff-run-feed, .ff-prompt):not(.ff-canvas--light):not(.ff-canvas--light *):not(:where([data-theme="light"], [data-theme="light"] *)) {
     --ff-surface:    var(--fancy-surface-dark,#1c1c22);
     --ff-surface-2:  var(--fancy-surface-muted-dark,#141419);
     --ff-surface-3:  var(--fancy-surface-muted-dark,#27272a);
@@ -189,7 +190,7 @@
   --ff-default-danger-text: var(--fancy-error-dark,#ef4444);
 }
 @media (prefers-color-scheme: dark) {
-  :is(.ff-run-controls, .ff-rich-preview, .ff-expression, .ff-panel__input, .ff-panel__switch, .ff-panel__label, .ff-panel__hint, .ff-panel__issue, .ff-repeater, .ff-keyvalue, .ff-viewer, .ff-mermaid):not(.ff-canvas--light):not(.ff-canvas--light *) {
+  :is(.ff-run-controls, .ff-rich-preview, .ff-expression, .ff-panel__input, .ff-panel__switch, .ff-panel__label, .ff-panel__hint, .ff-panel__issue, .ff-repeater, .ff-keyvalue, .ff-viewer, .ff-mermaid):not(.ff-canvas--light):not(.ff-canvas--light *):not(:where([data-theme="light"], [data-theme="light"] *)) {
     --ff-default-surface:   var(--fancy-surface-dark,#1c1c22);
     --ff-default-surface-3: var(--fancy-surface-muted-dark,#27272a);
     --ff-default-fg:        var(--fancy-text-dark,#fafafa);
@@ -226,7 +227,7 @@
   --ff-private-viewer-status-pending: var(--fancy-p-accent-400,#c084fc);
 }
 @media (prefers-color-scheme: dark) {
-  .ff-viewer:not(.ff-canvas--light):not(.ff-canvas--light *) {
+  .ff-viewer:not(.ff-canvas--light):not(.ff-canvas--light *):not(:where([data-theme="light"], [data-theme="light"] *)) {
     --ff-private-viewer-status-ok:      var(--fancy-p-success-400,#34d399);
     --ff-private-viewer-status-running: var(--fancy-p-info-400,#60a5fa);
     --ff-private-viewer-status-failed:  var(--fancy-p-danger-400,#f87171);

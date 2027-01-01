@@ -227,11 +227,11 @@ describe.each(ROOTS)("%s stands alone without shadowing a host", (root) => {
       ]),
     );
 
-    // The OS path honours the same `.ff-canvas--light` opt-out as the lists.
+    // The OS path honours the same light opt-outs as the lists.
     const osForms = defaultsRules
       .filter((rule) => rule.media === DARK_MEDIA)
       .flatMap((rule) => selectorForms(rule.selector));
-    expect(osForms).toContain(`${root}:not(.ff-canvas--light):not(.ff-canvas--light *)`);
+    expect(osForms).toContain(`${root}:not(.ff-canvas--light):not(.ff-canvas--light *):not(:where([data-theme="light"], [data-theme="light"] *))`);
   });
 });
 
